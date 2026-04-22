@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentar Datos - Formulario Médico</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Presentacion de Datos</h1>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="location.href='datospersonales.html'">1. Datos Personales</button>
+                <button class="nav-btn" onclick="location.href='familiares.html'">2. Familiares</button>
+                <button class="nav-btn" onclick="location.href='condiciones.html'">3. Condiciones Salud</button>
+                <button class="nav-btn" onclick="location.href='internamientos.html'">4. Internamientos</button>
+                <button class="nav-btn active" onclick="location.href='presentar.html'">5. Presentar Datos</button>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="form-section">
+                <h2>Datos Registrados</h2>
+                <div class="search-box">
+                    <input type="text" id="busqueda-global" placeholder="Buscar en todos los datos..." onkeyup="buscarTodosLosDatos()">
+                </div>
+                <div id="presentacion-datos"></div>
+            </div>
+            <div class="btn-group">
+                <button type="button" class="btn btn-secondary" onclick="location.href='internamientos.html'">&#8592; Anterior</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            inicializarDatos();
+            presentarTodosLosDatos();
+        });
+    </script>
+</body>
+</html>

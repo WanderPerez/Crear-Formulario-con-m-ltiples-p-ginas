@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datos Personales - Formulario Médico</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Datos Personales</h1>
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="location.href='datospersonales.html'">1. Datos Personales</button>
+                <button class="nav-btn" onclick="location.href='familiares.html'">2. Familiares</button>
+                <button class="nav-btn" onclick="location.href='condiciones.html'">3. Condiciones Salud</button>
+                <button class="nav-btn" onclick="location.href='internamientos.html'">4. Internamientos</button>
+                <button class="nav-btn" onclick="location.href='presentar.html'">5. Presentar Datos</button>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="form-section">
+                <h2>Datos Personales del Paciente</h2>
+                <form id="form-datos-personales">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nombre Completo *</label>
+                            <input type="text" id="nombre" required placeholder="Ej: Juan Pérez">
+                        </div>
+                        <div class="form-group">
+                            <label>Fecha de Nacimiento *</label>
+                            <input type="date" id="fecha_nacimiento" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Cédula *</label>
+                            <input type="text" id="cedula" required placeholder="001-1234567-5">
+                        </div>
+                        <div class="form-group">
+                            <label>Sexo *</label>
+                            <select id="sexo" required>
+                                <option value="">Seleccionar</option>
+                                <option value="Masculino">Masculino</option>
+                                <option value="Femenino">Femenino</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Estado Civil</label>
+                            <select id="estado_civil">
+                                <option value="Soltero">Soltero</option>
+                                <option value="Casado">Casado</option>
+                                <option value="Viudo">Viudo</option>
+                                <option value="Divorciado">Divorciado</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Ocupación</label>
+                            <input type="text" id="ocupacion" placeholder="Ej: Ingeniero">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Dirección</label>
+                        <input type="text" id="direccion" placeholder="Calle, Ciudad">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Teléfono</label>
+                            <input type="tel" id="telefono" placeholder="809-555-1234">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="email" placeholder="email@ejemplo.com">
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-primary">Grabar Registro</button>
+                        <button type="reset" class="btn btn-secondary">Limpiar</button>
+                        <button type="button" class="btn btn-primary" onclick="validarYAvanzar('familiares')">Siguiente &#8594;</button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="form-section">
+                <h2>Personas Registradas</h2>
+                <div id="lista-personas"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            inicializarDatos();
+            cargarDatosPersonales();
+            configurarEventosDatos();
+        });
+    </script>
+</body>
+</html>

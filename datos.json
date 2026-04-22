@@ -1,0 +1,76 @@
+{
+  "datos_personales": [
+    {
+      "id": 1,
+      "nombre": "Dionisio Silverio",
+      "fecha_nacimiento": "1942-05-15",
+      "cedula": "001-1234567-5",
+      "sexo": "Masculino",
+      "estado_civil": "Casado",
+      "direccion": "Calle Principal #123, Santo Domingo",
+      "telefono": "809-555-1234",
+      "email": "dionisio@email.com",
+      "ocupacion": "Jubilado"
+    }
+  ],
+  "familiares": [
+    {
+      "id": 1,
+      "id_persona": 1,
+      "nombre": "Maria Elena",
+      "parentesco": "Esposa",
+      "edad": 78,
+      "telefono": "809-555-1235"
+    },
+    {
+      "id": 2,
+      "id_persona": 1,
+      "nombre": "Carlos Dionisio",
+      "parentesco": "Hijo",
+      "edad": 52,
+      "telefono": "809-555-1236"
+    }
+  ],
+  "condiciones_preexistentes": [
+    {
+      "id": 1,
+      "id_persona": 1,
+      "enfermedad": "Hipertensión",
+      "tiempo_enfermedad": "5 años",
+      "tratamiento_actual": "Losartán 50mg",
+      "medico_tratante": "Dr. Juan Pérez"
+    },
+    {
+      "id": 2,
+      "id_persona": 1,
+      "enfermedad": "Diabetes Tipo 2",
+      "tiempo_enfermedad": "10 años",
+      "tratamiento_actual": "Metformina 500mg",
+      "medico_tratante": "Dra. Ana López"
+    }
+  ],
+  "internamientos": [
+    {
+      "id": 1,
+      "id_persona": 1,
+      "fecha": "2023-08-15",
+      "centro_medico": "Hospital Central",
+      "diagnostico": "Crisis hipertensiva",
+      "dias_internado": 5
+    },
+    {
+      "id": 2,
+      "id_persona": 1,
+      "fecha": "2022-03-10",
+      "centro_medico": "Clínica Santo Domingo",
+      "diagnostico": "Chequeo rutinario",
+      "dias_internado": 2
+    }
+  ],
+  "nextId": {
+    "datos_personales": 2,
+    "familiares": 3,
+    "condiciones_preexistentes": 3,
+    "internamientos": 3
+  }
+}

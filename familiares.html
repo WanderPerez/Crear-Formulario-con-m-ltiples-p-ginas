@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Familiares - Formulario Médico</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Familiares</h1>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="location.href='datospersonales.html'">1. Datos Personales</button>
+                <button class="nav-btn active" onclick="location.href='familiares.html'">2. Familiares</button>
+                <button class="nav-btn" onclick="location.href='condiciones.html'">3. Condiciones Salud</button>
+                <button class="nav-btn" onclick="location.href='internamientos.html'">4. Internamientos</button>
+                <button class="nav-btn" onclick="location.href='presentar.html'">5. Presentar Datos</button>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="form-section">
+                <h2>Familiares / Parentesco</h2>
+                <form id="form-familiares">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nombre del Familiar *</label>
+                            <input type="text" id="nombre_familiar" required placeholder="Nombre completo">
+                        </div>
+                        <div class="form-group">
+                            <label>Parentesco *</label>
+                            <select id="parentesco" required>
+                                <option value="">Seleccionar</option>
+                                <option value="Esposa">Esposa</option>
+                                <option value="Esposo">Esposo</option>
+                                <option value="Hijo">Hijo</option>
+                                <option value="Hija">Hija</option>
+                                <option value="Padre">Padre</option>
+                                <option value="Madre">Madre</option>
+                                <option value="Hermano">Hermano</option>
+                                <option value="Hermana">Hermana</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Edad *</label>
+                            <input type="number" id="edad_familiar" required min="1" max="120" placeholder="Años">
+                        </div>
+                        <div class="form-group">
+                            <label>Teléfono</label>
+                            <input type="tel" id="telefono_familiar" placeholder="809-555-1234">
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-secondary" onclick="location.href='datospersonales.html'">&#8592; Anterior</button>
+                        <button type="submit" class="btn btn-primary">Agregar Familiar</button>
+                        <button type="reset" class="btn btn-secondary">Limpiar</button>
+                        <button type="button" class="btn btn-primary" onclick="validarYAvanzarFamiliares('condiciones.html')">Siguiente &#8594;</button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="form-section">
+                <h2>Familiares Registrados</h2>
+                <div id="lista-familiares"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            inicializarDatos();
+            cargarFamiliares();
+            configurarEventosFamiliares();
+        });
+    </script>
+</body>
+</html>

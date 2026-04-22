@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internamientos - Formulario Médico</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Internamientos</h1>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="location.href='datospersonales.html'">1. Datos Personales</button>
+                <button class="nav-btn" onclick="location.href='familiares.html'">2. Familiares</button>
+                <button class="nav-btn" onclick="location.href='condiciones.html'">3. Condiciones Salud</button>
+                <button class="nav-btn active" onclick="location.href='internamientos.html'">4. Internamientos</button>
+                <button class="nav-btn" onclick="location.href='presentar.html'">5. Presentar Datos</button>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="form-section">
+                <h2>Internamientos Realizados</h2>
+                <form id="form-internamientos">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Fecha de Internamiento *</label>
+                            <input type="date" id="fecha_internamiento" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Centro Médico *</label>
+                            <input type="text" id="centro_medico" required placeholder="Hospital/Clínica">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Diagnóstico *</label>
+                            <input type="text" id="diagnostico" required placeholder="Razón del internamiento">
+                        </div>
+                        <div class="form-group">
+                            <label>Días Internado</label>
+                            <input type="number" id="dias_internado" min="1" placeholder="Cantidad de días">
+                        </div>
+                    </div>
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-secondary" onclick="location.href='condiciones.html'">&#8592; Anterior</button>
+                        <button type="submit" class="btn btn-primary">Agregar Internamiento</button>
+                        <button type="reset" class="btn btn-secondary">Limpiar</button>
+                        <button type="button" class="btn btn-primary" onclick="validarYAvanzarInternamientos('presentar.html')">Siguiente &#8594;</button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="form-section">
+                <h2>Internamientos Registrados</h2>
+                <div id="lista-internamientos"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            inicializarDatos();
+            cargarInternamientos();
+            configurarEventosInternamientos();
+        });
+    </script>
+</body>
+</html>
